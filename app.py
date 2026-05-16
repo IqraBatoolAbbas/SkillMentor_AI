@@ -5,13 +5,6 @@ import json
 from ai_engine import ask_ai
 from file_reader import extract_text
 
-
-
-with open("assets/styles.css", "r", encoding="utf-8") as f:
-    custom_css = f.read()
-
-
-
 uploaded_notes = ""
 
 
@@ -28,9 +21,6 @@ def mentor_chat(message, history, uploaded_file):
     if message.strip() == "":
         return history, ""
 
-    # ====================================
-    # READ NOTES
-    # ====================================
 
     if uploaded_file is not None:
 
