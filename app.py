@@ -2,12 +2,10 @@ import gradio as gr
 import os
 import json
 
-from modules.ai_engine import ask_ai
-from modules.file_reader import extract_text
+from ai_engine import ask_ai
+from file_reader import extract_text
 
-# ====================================
-# CSS
-# ====================================
+
 
 with open("assets/styles.css", "r", encoding="utf-8") as f:
     custom_css = f.read()
@@ -17,24 +15,15 @@ with open("assets/styles.css", "r", encoding="utf-8") as f:
 uploaded_notes = ""
 
 
-# ====================================
-# MAIN CHAT FUNCTION
-# ====================================
-
 def mentor_chat(message, history, uploaded_file):
 
     global uploaded_notes
 
-    # ====================================
-    # EMPTY HISTORY
-    # ====================================
+
 
     if history is None:
         history = []
 
-    # ====================================
-    # EMPTY MESSAGE
-    # ====================================
 
     if message.strip() == "":
         return history, ""
@@ -153,16 +142,10 @@ def mentor_chat(message, history, uploaded_file):
     return history, ""
 
    
-# ====================================
-# CLEAR CHAT
-# ====================================
 
 def clear_chat():
     return []
 
-# ====================================
-# UI
-# ====================================
 
 with gr.Blocks() as demo:
 
@@ -253,10 +236,6 @@ Examples:
 
                 
 
-            # ====================================
-            # BUTTON EVENTS
-            # ====================================
-
             send_btn.click(
                 mentor_chat,
                 inputs=[msg, chatbot, uploaded_file],
@@ -275,10 +254,6 @@ Examples:
             )
 
             
-
-# ====================================
-# LAUNCH
-# ====================================
 
 demo.launch(
     share=False,
