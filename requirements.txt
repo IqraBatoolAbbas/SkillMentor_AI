@@ -1,4 +1,6 @@
-
 groq
 pandas
 plotly
+pypdf
+python-docx
+python-pptx
